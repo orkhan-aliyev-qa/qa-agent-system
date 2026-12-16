@@ -3,7 +3,7 @@
 A small **multi-agent QA team** built on [Claude Code](https://claude.com/claude-code) skills and subagents.
 A QA Lead agent plans the work, specialised agents do it, and a human approves the important steps.
 
-> Status: **Phase 2** (QA Lead + Manual QA + validator + Playwright automation). Bug reporting comes next.
+> Status: **Phase 3** — full flow works: plan → test cases → approval → Playwright → failure triage → bug drafts → Jira (on your yes).
 
 ## How it works
 
@@ -26,7 +26,10 @@ qa-manual (subagent, no browser)
 qa-automation (subagent, Playwright)  → tests/*.spec.ts + reports/run-results.md
    │  failures
    ▼
-qa-reporter (Phase 3: bug reports, infra vs product, Jira)
+qa-reporter (subagent, no browser)  → triage: product bug / test problem / environment
+   │                                    → BUG-*.md drafts + qa-summary.md
+   ▼
+⛔ Human decision: file the bugs in Jira? (qa-lead files them only on yes)
 ```
 
 Agents hand off work through files in `qa-output/<feature>/` and reply with short summaries only.
@@ -39,7 +42,7 @@ Agents hand off work through files in `qa-output/<feature>/` and reply with shor
 - **Human in the loop**: test cases need approval; severity/priority are suggestions; nothing goes to Jira without a yes.
 - **Least privilege**: each agent gets only the tools it needs; only the automation agent gets a browser.
 - **Test environments only**: never production.
-- **Test failure ≠ product bug**: infrastructure failures are reported separately (Phase 3).
+- **Test failure ≠ product bug**: every red test is triaged first; test and environment problems are never filed as bugs.
 
 ## Structure
 
@@ -48,9 +51,10 @@ Agents hand off work through files in `qa-output/<feature>/` and reply with shor
   skills/qa-lead/            orchestrator
   skills/test-plan/          risk-based test plan (QA manager style)
   skills/test-case-generator risk-sized test cases → CSV
-  skills/bug-report/         reproducible bug reports (Phase 3)
+  skills/bug-report/         failure triage + reproducible bug reports
   agents/qa-manual.md        manual QA subagent
   agents/qa-automation.md    Playwright subagent (the only one with a browser)
+  agents/qa-reporter.md      triage + bug drafts + QA summary
 scripts/validate.py          CSV + traceability validator
 playwright.config.ts         runs qa-output/*/tests/*.spec.ts, 1 retry, screenshot+trace on failure
 qa-output/<feature>/         plan.md, test-cases.csv, tests/, reports/
@@ -84,10 +88,11 @@ python3 -I scripts/validate.py qa-output/saucedemo-login/test-cases.csv qa-outpu
 |---|---|---|
 | 1 | QA Lead + Manual QA agent + validator | ✅ |
 | 2 | Automation agent (Playwright) | ✅ |
-| 3 | Reporter agent (bug reports, infra vs product failure, Jira) | ⏳ |
+| 3 | Reporter agent (bug reports, infra vs product failure, Jira) | ✅ |
 | 4 | README diagram, portfolio link | ⏳ |
 | later | API testing agent (Postman), regression selection, CI | — |
 
 ## Example
 
-`qa-output/saucedemo-login/` — test plan and test cases for the login page of the public demo shop saucedemo.com.
+- `qa-output/saucedemo-login/` — test plan, 12 test cases and Playwright tests for the login page of the public demo shop saucedemo.com.
+- `qa-output/reporter-demo/` — deliberate failures (one product bug, one broken test) to show how the reporter triages them.

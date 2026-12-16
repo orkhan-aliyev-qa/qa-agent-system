@@ -1,0 +1,4 @@
+"TC ID","Title","Module","Preconditions","Test Steps","Test Data","Expected Result","Priority","Type","Technique","Linked Requirement","Status"
+"TC-DEMO-001","Verify standard_user reaches Products page","Login","Login page open","1. Log in as standard_user","standard_user / valid password (see page)","Products page is shown","High","Positive","EP","REQ-001","Not Run"
+"TC-DEMO-002","Verify problem_user sees a distinct image for every product","Inventory","Login page open","1. Log in as problem_user 2. Look at product images","problem_user / valid password (see page)","Each product has a different image","High","Positive","Error Guessing","REQ-002","Not Run"
+"TC-DEMO-003","Verify login button logs standard_user in (deliberately broken selector)","Login","Login page open","1. Log in as standard_user using the login button","standard_user / valid password (see page)","Products page is shown","Medium","Positive","EP","REQ-001","Not Run"

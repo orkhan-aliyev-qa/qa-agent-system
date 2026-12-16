@@ -42,7 +42,9 @@ Check its short reply: totals and failures. Never report "passed" unless the rep
 Show the user the totals and each failure in one line.
 
 ## 5. Failures → `qa-reporter` subagent
-(Phase 3 — not built yet. Same rule: skip if the agent file does not exist.)
+If any test failed or was flaky, call the Agent tool with `subagent_type: qa-reporter` and the folder `qa-output/<slug>/`. If all passed, skip it and write `reports/qa-summary.md` yourself in a few lines (what was covered, what was not automated, open ambiguities).
+Check its reply: every bug must name its TC ID, REQ ID and evidence; anything classed as test problem goes back to `qa-automation` only if the user wants it fixed.
+**Jira:** show the user the bug titles with suggested severity/priority and ask **"Bunları Jira-ya (KAN) göndərim?"**. Only on a clear yes, create them yourself with the Jira tool (type Bug, the report as description), and reply with the keys + links. Never file test or infra problems as bugs.
 
 ## 6. Final summary (short)
 What was done, file paths, open ambiguities, next step. Never claim tests passed unless an agent actually ran them and reported the result.

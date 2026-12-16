@@ -13,6 +13,16 @@ A report a developer can reproduce without asking a single question — and noth
 - A fact needed to reproduce is missing → ask once, all questions in one message. Non-critical unknown → "N/A".
 - Before writing: is it really a bug? Check expected behaviour against the requirement/AC. If no spec, mark "Expected (assumed)". Check that it's not a duplicate of a bug already in this conversation or Jira search the user asked for.
 
+## 1a. Triage a failed automated test first: product bug or not?
+A red test is not automatically a bug. Classify every failure before writing anything:
+| Class | Typical signs | What to write |
+|---|---|---|
+| **Product bug** | App loads, the step runs, but the result differs from the Expected Result in the spec (wrong text, wrong page, broken data) | Full bug report (section 2) |
+| **Test problem** | Selector not found / element changed, wrong test data, assertion stricter than the spec | Short note for the automation engineer — no bug report |
+| **Environment/infra** | Timeout, network/DNS error, site down (5xx on page load), browser crash, passed on retry (flaky) | Short note; re-run once before deciding |
+| **Unclear** | Cannot tell from the evidence | Mark "Needs investigation", say what evidence is missing |
+Use the error message, screenshot, trace and whether it passed on retry. When the expected behaviour itself is an open ambiguity in the plan, it is not a bug yet — it is a question for the PO.
+
 ## 2. Format
 **Title:** `[Area] <what breaks> when <condition>` — under ~80 chars, no "doesn't work".
 
@@ -34,6 +44,8 @@ Priority = business urgency (a typo on the homepage can be Trivial/High). Set bo
 
 ## 3. Check
 One bug per report · steps work from a clean state · Expected ≠ Actual is obvious · no blame or vague words ("sometimes", "weird").
+
+Severity and priority are suggestions; the human decides.
 
 ## 4. Jira (only if asked)
 - Project KAN by default (from memory) — confirm before creating.
