@@ -34,7 +34,12 @@ Show the user, in at most ~12 lines:
 End your turn. Do not continue until the user approves. If they ask for changes, send them to `qa-manual` and repeat step 2–3.
 
 ## 4. Automation → `qa-automation` subagent
-(Phase 2 — not built yet. If `.claude/agents/qa-automation.md` does not exist, tell the user "Automation agenti 2-ci mərhələdə qurulacaq" and go to step 6.)
+Only after the user approved. Ask which cases to automate if they did not say; default = all High (cheapest useful set).
+Call the Agent tool with `subagent_type: qa-automation`. Self-contained brief:
+- folder `qa-output/<slug>/`, test URL, which TC IDs to automate,
+- any selectors or test data already known (saves browser snapshots).
+Check its short reply: totals and failures. Never report "passed" unless the reply shows the run happened. If it changed an assertion to make a test pass, ask why.
+Show the user the totals and each failure in one line.
 
 ## 5. Failures → `qa-reporter` subagent
 (Phase 3 — not built yet. Same rule: skip if the agent file does not exist.)

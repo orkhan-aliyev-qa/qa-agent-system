@@ -1,0 +1,13 @@
+{
+  "name": "qa-agent-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-agent QA team on Claude Code",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

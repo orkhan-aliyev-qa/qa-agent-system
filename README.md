@@ -3,7 +3,7 @@
 A small **multi-agent QA team** built on [Claude Code](https://claude.com/claude-code) skills and subagents.
 A QA Lead agent plans the work, specialised agents do it, and a human approves the important steps.
 
-> Status: **Phase 1** (QA Lead + Manual QA + validator). Automation and bug reporting come in the next phases.
+> Status: **Phase 2** (QA Lead + Manual QA + validator + Playwright automation). Bug reporting comes next.
 
 ## How it works
 
@@ -23,7 +23,10 @@ qa-manual (subagent, no browser)
 ⛔ Human approval gate (you approve or change the test cases)
    │
    ▼
-qa-automation (Phase 2: Playwright)  →  qa-reporter (Phase 3: bug reports, Jira)
+qa-automation (subagent, Playwright)  → tests/*.spec.ts + reports/run-results.md
+   │  failures
+   ▼
+qa-reporter (Phase 3: bug reports, infra vs product, Jira)
 ```
 
 Agents hand off work through files in `qa-output/<feature>/` and reply with short summaries only.
@@ -47,7 +50,9 @@ Agents hand off work through files in `qa-output/<feature>/` and reply with shor
   skills/test-case-generator risk-sized test cases → CSV
   skills/bug-report/         reproducible bug reports (Phase 3)
   agents/qa-manual.md        manual QA subagent
+  agents/qa-automation.md    Playwright subagent (the only one with a browser)
 scripts/validate.py          CSV + traceability validator
+playwright.config.ts         runs qa-output/*/tests/*.spec.ts, 1 retry, screenshot+trace on failure
 qa-output/<feature>/         plan.md, test-cases.csv, tests/, reports/
 ```
 
@@ -57,6 +62,14 @@ Open this folder in Claude Code (desktop app or `claude` in the terminal), then:
 
 ```
 /qa-lead Test the login page of https://www.saucedemo.com
+```
+
+Run the automated tests yourself:
+
+```bash
+npm install
+npx playwright test
+npx playwright show-report
 ```
 
 Validate a CSV yourself:
@@ -70,7 +83,7 @@ python3 -I scripts/validate.py qa-output/saucedemo-login/test-cases.csv qa-outpu
 | Phase | Content | Status |
 |---|---|---|
 | 1 | QA Lead + Manual QA agent + validator | ✅ |
-| 2 | Automation agent (Playwright) | ⏳ |
+| 2 | Automation agent (Playwright) | ✅ |
 | 3 | Reporter agent (bug reports, infra vs product failure, Jira) | ⏳ |
 | 4 | README diagram, portfolio link | ⏳ |
 | later | API testing agent (Postman), regression selection, CI | — |
