@@ -48,7 +48,7 @@ One bug per report · steps work from a clean state · Expected ≠ Actual is ob
 Severity and priority are suggestions; the human decides.
 
 ## 4. Jira (only if asked)
-- Project KAN by default (from memory) — confirm before creating.
+- No default project: ask which Jira project. Do not use KAN (Coursera course project) unless the user names it for that task.
 - `createJiraIssue`, type Bug, table in description, Priority set; Assignee/Due date if given (empty fields cost points in graded tasks).
 - Reply with the key + link only, not the whole report again.
 
