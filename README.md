@@ -19,8 +19,10 @@ flowchart TD
     V -->|errors| M
     V -->|pass| G{{Human approval gate}}
     G -->|change| M
-    G -->|approved| A[qa-automation<br/>subagent, the only one with a browser]
-    A --> T[Playwright specs + run-results.md]
+    G -->|approved, UI| A[qa-automation<br/>subagent, the only one with a browser]
+    G -->|approved, API| API[qa-api<br/>subagent, Postman + Newman]
+    A --> T[specs/collections + run-results.md]
+    API --> T
     T -->|all pass| S[qa-summary.md]
     T -->|failures| R[qa-reporter<br/>subagent, no browser]
     R --> X{Triage}
@@ -28,7 +30,12 @@ flowchart TD
     X -->|test problem / environment| N[note for automation, not a bug]
     B --> J{{Human decision: file in Jira? which project?}}
     R --> S
+    CH([You: a change / release note]) --> L
+    L -->|regression mode| RG[qa-regression<br/>impact analysis, 3 tiers]
+    RG --> RS[regression suite + run commands]
 ```
+
+CI (GitHub Actions) replays the agents' output on every push: validates every test-case CSV, runs the Playwright specs and every Postman collection. The agents themselves need Claude and are not run in CI.
 
 Agents hand off work through files in `qa-output/<feature>/` and reply with short summaries only.
 
@@ -53,6 +60,9 @@ Agents hand off work through files in `qa-output/<feature>/` and reply with shor
   agents/qa-manual.md        manual QA subagent
   agents/qa-automation.md    Playwright subagent (the only one with a browser)
   agents/qa-reporter.md      triage + bug drafts + QA summary
+  agents/qa-api.md           API tests: Postman collection + Newman
+  agents/qa-regression.md    change impact analysis → risk-tiered regression suite
+.github/workflows/tests.yml  CI: validator + Playwright + Newman
 scripts/validate.py          CSV + traceability validator
 playwright.config.ts         runs qa-output/*/tests/*.spec.ts, 1 retry, screenshot+trace on failure
 qa-output/<feature>/         plan.md, test-cases.csv, tests/, reports/
@@ -72,6 +82,7 @@ Run the automated tests yourself:
 npm install
 npx playwright test
 npx playwright show-report
+npx newman run qa-output/restful-booker-api/tests/restful-booker-api.postman_collection.json
 ```
 
 Validate a CSV yourself:
@@ -88,9 +99,11 @@ python3 -I scripts/validate.py qa-output/saucedemo-login/test-cases.csv qa-outpu
 | 2 | Automation agent (Playwright) | ✅ |
 | 3 | Reporter agent (bug reports, infra vs product failure, Jira) | ✅ |
 | 4 | README diagram, portfolio link | ✅ |
-| later | API testing agent (Postman), regression selection, CI | — |
+| 5 | CI, API agent (Postman/Newman), regression agent | ✅ |
 
 ## Example
 
 - `qa-output/saucedemo-login/` — test plan, 12 test cases and Playwright tests for the login page of the public demo shop saucedemo.com.
+- `qa-output/restful-booker-api/` — API plan, 10 cases and a Newman-run Postman collection for the Restful Booker practice API.
+- `qa-output/regression/` — regression suites chosen from a change description.
 - `qa-output/reporter-demo/` — deliberate failures (one product bug, one broken test) to show how the reporter triages them.
