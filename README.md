@@ -1,5 +1,7 @@
 # QA Agent System
 
+[![QA tests](https://github.com/orkhan-aliyev-qa/qa-agent-system/actions/workflows/tests.yml/badge.svg)](https://github.com/orkhan-aliyev-qa/qa-agent-system/actions/workflows/tests.yml)
+
 A small **multi-agent QA team** built on [Claude Code](https://claude.com/claude-code) skills and subagents.
 A QA Lead agent plans the work, specialised agents do it, and a human approves the important steps.
 

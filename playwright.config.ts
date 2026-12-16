@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './qa-output',
   testMatch: '**/tests/*.spec.ts',
+  // reporter-demo fails on purpose (to show failure triage), so CI skips it.
+  testIgnore: process.env.CI ? ['**/reporter-demo/**'] : [],
   timeout: 30_000,
   retries: 1, // one retry helps tell flaky/infra problems from real bugs
   reporter: [['list'], ['json', { outputFile: 'test-results/results.json' }], ['html', { open: 'never' }]],
