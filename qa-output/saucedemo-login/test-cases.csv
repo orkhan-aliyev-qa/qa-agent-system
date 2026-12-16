@@ -1,0 +1,35 @@
+"TC ID","Title","Module","Preconditions","Test Steps","Test Data","Expected Result","Priority","Type","Technique","Linked Requirement","Status"
+"TC-LOGIN-001","Verify standard_user logs in with valid password","Login","Login page https://www.saucedemo.com is open","1. Enter username
+2. Enter password
+3. Click Login","Username: standard_user; Password: valid password (see page)","Products (inventory) page opens; no error is shown","High","Positive","Equivalence Partitioning","REQ-001","Not Run"
+"TC-LOGIN-002","Verify login submits with Enter key","Login","Login page is open","1. Enter username
+2. Enter password
+3. Press Enter in Password field","Username: standard_user; Password: valid password (see page)","Products (inventory) page opens","Medium","Positive","Error Guessing","REQ-001","Not Run"
+"TC-LOGIN-003","Verify locked_out_user cannot log in","Login","Login page is open","1. Enter username
+2. Enter password
+3. Click Login","Username: locked_out_user; Password: valid password (see page)","Error ""Epic sadface: Sorry, this user has been locked out."" is shown; user stays on login page","High","Negative","Equivalence Partitioning","REQ-002","Not Run"
+"TC-LOGIN-004","Verify error when both fields are empty","Login","Login page is open; both fields empty","1. Leave Username and Password empty
+2. Click Login","Username: (empty); Password: (empty)","Error ""Epic sadface: Username is required"" is shown; user stays on login page","High","Negative","Equivalence Partitioning","REQ-003","Not Run"
+"TC-LOGIN-005","Verify error when only username is empty","Login","Login page is open","1. Leave Username empty
+2. Enter password
+3. Click Login","Username: (empty); Password: valid password (see page)","Error ""Epic sadface: Username is required"" is shown","Medium","Negative","Equivalence Partitioning","REQ-003","Not Run"
+"TC-LOGIN-006","Verify error when password is empty","Login","Login page is open","1. Enter username
+2. Leave Password empty
+3. Click Login","Username: standard_user; Password: (empty)","Error ""Epic sadface: Password is required"" is shown; user stays on login page","High","Negative","Equivalence Partitioning","REQ-004","Not Run"
+"TC-LOGIN-007","Verify login fails with wrong password for valid user","Login","Login page is open","1. Enter valid username
+2. Enter wrong password
+3. Click Login","Username: standard_user; Password: wrong_pass_123","Error ""Epic sadface: Username and password do not match any user in this service"" is shown; user stays on login page","High","Negative","Equivalence Partitioning","REQ-005","Not Run"
+"TC-LOGIN-008","Verify login fails with unknown username","Login","Login page is open","1. Enter unknown username
+2. Enter password
+3. Click Login","Username: unknown_user_xyz; Password: valid password (see page)","Error ""Epic sadface: Username and password do not match any user in this service"" is shown","Medium","Negative","Equivalence Partitioning","REQ-005","Not Run"
+"TC-LOGIN-009","Verify injection strings in username are rejected safely","Login","Login page is open","1. Enter injection string in Username
+2. Enter any password
+3. Click Login
+4. Repeat with second string","Username: ' OR '1'='1 ; then <script>alert(1)</script>; Password: test123","Generic ""Username and password do not match any user in this service"" error is shown; no login, no script alert, no page error","Medium","Security","Error Guessing","REQ-005","Not Run"
+"TC-LOGIN-010","Verify X button closes the error message","Login","Login page is open","1. Click Login with empty fields to show error
+2. Click X button on error box","Username: (empty); Password: (empty)","Error box disappears; login form stays usable","Low","UI","State Transition","REQ-006","Not Run"
+"TC-LOGIN-011","Verify other listed test users can log in","Login","Login page is open; log out between users","1. Log in with each username below
+2. Check landing page
+3. Log out (menu > Logout) before next user","Usernames: problem_user, performance_glitch_user, error_user, visual_user; Password: valid password (see page)","Each user lands on Products (inventory) page with no login error (slower load allowed for performance_glitch_user)","Medium","Positive","Equivalence Partitioning","REQ-007","Not Run"
+"TC-LOGIN-012","Verify password field masks input","Login","Login page is open","1. Type text in Password field
+2. Observe the field","Password: test123","Characters are shown masked (dots), not as plain text","Low","Security","Error Guessing","REQ-008","Not Run"
