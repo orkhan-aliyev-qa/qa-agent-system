@@ -3,33 +3,29 @@
 A small **multi-agent QA team** built on [Claude Code](https://claude.com/claude-code) skills and subagents.
 A QA Lead agent plans the work, specialised agents do it, and a human approves the important steps.
 
-> Status: **Phase 3** — full flow works: plan → test cases → approval → Playwright → failure triage → bug drafts → Jira (on your yes).
+> Status: **v1 complete (Phases 1–4)** — full flow works: plan → test cases → approval → Playwright → failure triage → bug drafts → Jira (on your yes).
 
 ## How it works
 
-```
-you: /qa-lead <feature, story or URL>
-   │
-   ▼
-qa-lead (skill, orchestrator)
-   │  brief
-   ▼
-qa-manual (subagent, no browser)
-   ├─ test-plan skill      → plan.md  (risk analysis, REQ IDs, ambiguities)
-   ├─ test-case-generator  → test-cases.csv (linked to REQ IDs)
-   └─ scripts/validate.py  → checks the CSV and the REQ → TC links
-   │
-   ▼
-⛔ Human approval gate (you approve or change the test cases)
-   │
-   ▼
-qa-automation (subagent, Playwright)  → tests/*.spec.ts + reports/run-results.md
-   │  failures
-   ▼
-qa-reporter (subagent, no browser)  → triage: product bug / test problem / environment
-   │                                    → BUG-*.md drafts + qa-summary.md
-   ▼
-⛔ Human decision: file the bugs in Jira? (qa-lead files them only on yes)
+```mermaid
+flowchart TD
+    U([You: /qa-lead feature, story or URL]) --> L[qa-lead<br/>skill, orchestrator]
+    L -->|brief| M[qa-manual<br/>subagent, no browser]
+    M --> P[plan.md<br/>risk, REQ IDs, ambiguities]
+    M --> C[test-cases.csv<br/>linked to REQ IDs]
+    C --> V{validate.py<br/>fields, IDs, traceability}
+    V -->|errors| M
+    V -->|pass| G{{Human approval gate}}
+    G -->|change| M
+    G -->|approved| A[qa-automation<br/>subagent, the only one with a browser]
+    A --> T[Playwright specs + run-results.md]
+    T -->|all pass| S[qa-summary.md]
+    T -->|failures| R[qa-reporter<br/>subagent, no browser]
+    R --> X{Triage}
+    X -->|product bug| B[BUG-*.md draft]
+    X -->|test problem / environment| N[note for automation, not a bug]
+    B --> J{{Human decision: file in Jira? which project?}}
+    R --> S
 ```
 
 Agents hand off work through files in `qa-output/<feature>/` and reply with short summaries only.
@@ -89,7 +85,7 @@ python3 -I scripts/validate.py qa-output/saucedemo-login/test-cases.csv qa-outpu
 | 1 | QA Lead + Manual QA agent + validator | ✅ |
 | 2 | Automation agent (Playwright) | ✅ |
 | 3 | Reporter agent (bug reports, infra vs product failure, Jira) | ✅ |
-| 4 | README diagram, portfolio link | ⏳ |
+| 4 | README diagram, portfolio link | ✅ |
 | later | API testing agent (Postman), regression selection, CI | — |
 
 ## Example
