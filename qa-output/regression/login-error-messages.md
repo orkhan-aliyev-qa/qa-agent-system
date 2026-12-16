@@ -71,3 +71,9 @@ Manual checklist (https://www.saucedemo.com):
 - Verify the new X button is reachable by keyboard and has an accessible name — REQ-006
 - Verify the login error is shown (not a blank/frozen page) when the backend check is slow or fails — REQ-002
 - No inventory-page cases exist: add at least one "inventory loads with products after login" smoke case
+
+## Decisions (human)
+| # | Question | Decision | Why | Who / date |
+|---|---|---|---|---|
+| D1 | Keep or drop the restful-booker API smoke (TC-API-001)? | **Keep** (Tier 3) | Shared login/auth infrastructure is not ruled out (unknown); the test is cheap (1 request, ~2 s). Note: here the two systems are unrelated demos, so in practice this is cheap insurance; in a real product, confirm shared services with dev/architecture first. | Orkhan, 2026-12-16 |
+| D2 | New error message texts | **Open** | Not in the release note; Tier 1 automated tests assert the old texts and will fail as a test problem until CSV + spec are updated. | — |
