@@ -45,15 +45,15 @@ Login: error messages reworded, error box close (X) button redesigned, locked-ou
 10 cases: TC-LOGIN-012 (masking, not affected) and TC-API-002..010 (separate system). Risk of skipping is low: none share a page, data or code path with the change. If the redesign touched the whole login page CSS, masking (TC-LOGIN-012, 1 min manual) is the only cheap add.
 
 ## Commands
-**Before running:** update the expected texts in `test-cases.csv` (TC-LOGIN-003..009) and in the spec with the new wording, otherwise the 4 automated Tier 1 tests fail on the old text (not a product bug). Check the X button's `data-test`/selector did not change.
+**Before running:** update the expected texts in `2-test-cases.csv` (TC-LOGIN-003..009) and in the spec with the new wording, otherwise the 4 automated Tier 1 tests fail on the old text (not a product bug). Check the X button's `data-test`/selector did not change.
 
 Playwright (Tier 1 + 2 + 3 automated = the whole current spec):
 ```
-npx playwright test qa-output/saucedemo-login/tests/saucedemo-login.spec.ts -g "TC-LOGIN-001|TC-LOGIN-003|TC-LOGIN-004|TC-LOGIN-006|TC-LOGIN-007"
+npx playwright test projects/saucedemo-login/3-tests/saucedemo-login.spec.ts -g "TC-LOGIN-001|TC-LOGIN-003|TC-LOGIN-004|TC-LOGIN-006|TC-LOGIN-007"
 ```
 Newman (Tier 3 API smoke):
 ```
-npx newman run qa-output/restful-booker-api/tests/restful-booker-api.postman_collection.json --folder "TC-API-001 Auth returns token with valid demo credentials"
+npx newman run projects/restful-booker-api/3-tests/restful-booker-api.postman_collection.json --folder "TC-API-001 Auth returns token with valid demo credentials"
 ```
 
 Manual checklist (https://www.saucedemo.com):

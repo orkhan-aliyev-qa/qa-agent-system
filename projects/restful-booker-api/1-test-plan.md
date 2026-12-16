@@ -50,14 +50,14 @@ GET /ping 201 qaytarır; demo credentials ilə token alınır.
 High case-lərin 100%-i icra olunub; açıq Critical/High bug = 0 və ya hər biri bug report kimi qeyd olunub; pass rate ≥ 90%.
 
 ## 8. Cədvəl və Resurslar
-0.5 gün: plan + case-lər (qa-manual), automation + run (qa-api), hesabat (qa-reporter).
+0.5 gün: plan + case-lər (qa-manual), automation + run (qa-api-automation), hesabat (qa-reporter).
 
 ## 9. Risklər və azaldılması
 - Public demo API yatıb/yavaşdır (Heroku) → 5xx və ya timeout olarsa "environment" kimi qeyd et, sonra təkrar run.
 - Başqa istifadəçilər datanı dəyişə bilər → hər run öz booking-ini yaradır və id ilə işləyir.
 
 ## 10. Deliverables
-test-cases.csv, Postman collection, run-results.md, lazım olarsa bug report-lar.
+2-test-cases.csv, Postman collection (3-tests/), 4-report.md, lazım olarsa bug report-lar.
 
 ## Fərziyyələr / Açıq suallar
 - POST/PUT sorğularında `Content-Type` və `Accept: application/json` header-ləri göndərilir.

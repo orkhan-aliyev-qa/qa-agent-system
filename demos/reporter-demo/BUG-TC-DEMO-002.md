@@ -10,5 +10,5 @@
 | Severity (suggested) | Major — product catalogue shows wrong images; user cannot visually identify products, but can still read names/prices and buy |
 | Priority (suggested) | High — visible on the main shopping page for every product |
 | Reproducibility | Always (2 of 2 runs: first run + retry) |
-| Attachments | `test-results/reporter-demo-tests-report-413be-nct-image-for-every-product-chromium/test-failed-1.png`, `.../trace.zip`; retry: `test-results/reporter-demo-tests-report-413be-nct-image-for-every-product-chromium-retry1/` |
-| Notes | Related TC: TC-DEMO-002, REQ: REQ-002. Spec: `qa-output/reporter-demo/tests/reporter-demo.spec.ts`. standard_user was not checked for images in this run, so it is unknown whether the issue is user-specific. |
+| Attachments | Screenshot: [evidence/TC-DEMO-002-problem-user-images.png](evidence/TC-DEMO-002-problem-user-images.png) (all 6 products show the same dog image). Trace: re-run locally with `npx playwright test demos -g TC-DEMO-002` |
+| Notes | Related TC: TC-DEMO-002, REQ: REQ-002. Spec: `3-tests/reporter-demo.spec.ts`. standard_user was not checked for images in this run, so it is unknown whether the issue is user-specific. |

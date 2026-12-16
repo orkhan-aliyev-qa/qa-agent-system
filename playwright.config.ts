@@ -1,11 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Tests live next to their test cases: qa-output/<feature>/tests/*.spec.ts
+// Tests live next to their test cases: projects/<feature>/3-tests/*.spec.ts (demos/ too)
 export default defineConfig({
-  testDir: './qa-output',
-  testMatch: '**/tests/*.spec.ts',
-  // reporter-demo fails on purpose (to show failure triage), so CI skips it.
-  testIgnore: process.env.CI ? ['**/reporter-demo/**'] : [],
+  testDir: '.',
+  testMatch: '**/3-tests/*.spec.ts',
+  // demos/ fail on purpose (to show failure triage), so CI skips them.
+  testIgnore: process.env.CI ? ['demos/**'] : [],
   timeout: 30_000,
   retries: 1, // one retry helps tell flaky/infra problems from real bugs
   reporter: [['list'], ['json', { outputFile: 'test-results/results.json' }], ['html', { open: 'never' }]],

@@ -83,7 +83,7 @@ SauceDemo (https://www.saucedemo.com, demo sayt) login səhifəsinin əsas axın
 - Vaxt azdır → Aşağı prioritetli case-lər ilk qurban verilir (risk: masking/X düyməsi xətaları gec tapılar).
 
 ## 10. Deliverables
-- `test-cases.csv` (bu qovluqda), bug report-lar (Jira), test summary report.
+- `2-test-cases.csv` (bu qovluqda), bug report-lar, `4-report.md` (test summary).
 
 ## Fərziyyələr / Açıq suallar
 - Fərziyyələr: 1b cədvəlindəki A1–A6 fərziyyələri.

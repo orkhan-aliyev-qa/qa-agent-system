@@ -2,108 +2,58 @@
 
 [![QA tests](https://github.com/orkhan-aliyev-qa/qa-agent-system/actions/workflows/tests.yml/badge.svg)](https://github.com/orkhan-aliyev-qa/qa-agent-system/actions/workflows/tests.yml)
 
-A small **multi-agent QA team** built on [Claude Code](https://claude.com/claude-code) skills and subagents.
-A QA Lead agent plans the work, specialised agents do it, and a human approves the important steps.
+**English** · [Azərbaycanca](README.az.md)
 
-> Status: **v1 complete (Phases 1–4)** — full flow works: plan → test cases → approval → Playwright → failure triage → bug drafts → Jira (on your yes).
+An **AI-assisted QA team** built on [Claude Code](https://claude.com/claude-code): a QA Lead agent plans the work, specialised agents do it, and **a human approves the important steps**.
 
 ## How it works
 
 ```mermaid
-flowchart TD
-    U([You: /qa-lead feature, story or URL]) --> L[qa-lead<br/>skill, orchestrator]
-    L -->|brief| M[qa-manual<br/>subagent, no browser]
-    M --> P[plan.md<br/>risk, REQ IDs, ambiguities]
-    M --> C[test-cases.csv<br/>linked to REQ IDs]
-    C --> V{validate.py<br/>fields, IDs, traceability}
-    V -->|errors| M
-    V -->|pass| G{{Human approval gate}}
-    G -->|change| M
-    G -->|approved, UI| A[qa-automation<br/>subagent, the only one with a browser]
-    G -->|approved, API| API[qa-api<br/>subagent, Postman + Newman]
-    A --> T[specs/collections + run-results.md]
-    API --> T
-    T -->|all pass| S[qa-summary.md]
-    T -->|failures| R[qa-reporter<br/>subagent, no browser]
-    R --> X{Triage}
-    X -->|product bug| B[BUG-*.md draft]
-    X -->|test problem / environment| N[note for automation, not a bug]
-    B --> J{{Human decision: file in Jira? which project?}}
-    R --> S
-    CH([You: a change / release note]) --> L
-    L -->|regression mode| RG[qa-regression<br/>impact analysis, 3 tiers]
-    RG --> RS[regression suite + run commands]
+flowchart LR
+    IN([Feature, URL or API]) --> M[Manual QA<br/>plan + test cases]
+    M --> V{Validator}
+    V --> G{{You approve}}
+    G --> A[UI or API<br/>automation]
+    A --> R[Reporter<br/>triage + bugs]
+    R --> OUT([Report])
+    CH([A change]) --> RG[Regression<br/>what to re-run]
 ```
 
-CI (GitHub Actions) replays the agents' output on every push: validates every test-case CSV, runs the Playwright specs and every Postman collection. The agents themselves need Claude and are not run in CI.
+Every project folder reads in the order the work happened:
 
-Agents hand off work through files in `qa-output/<feature>/` and reply with short summaries only.
+| File | What it is | Written by |
+|---|---|---|
+| `1-test-plan.md` | Risks, requirements (`REQ-001`…), **open questions** | Manual QA agent |
+| `2-test-cases.csv` | Test cases linked to requirements, checked by a script | Manual QA agent |
+| `3-tests/` | Playwright specs or a Postman collection | UI / API automation agent |
+| `4-report.md` | Summary + run results | Automation + Reporter (or Lead) |
+| `BUG-*.md`, `evidence/` | Bug drafts with screenshots (only if a real bug is found) | Reporter agent |
 
-## Design principles
+## Examples
 
-- **Don't trust agent output blindly**: a script validates every CSV (required fields, unique IDs, allowed values, traceability).
-- **Traceability**: every test case links to a requirement ID (`REQ-001`), so you can see which requirements have no test.
-- **Ambiguities first**: the plan lists unclear or missing requirements before any test is written.
-- **Human in the loop**: test cases need approval; severity/priority are suggestions; nothing goes to Jira without a yes.
-- **Least privilege**: each agent gets only the tools it needs; only the automation agent gets a browser.
-- **Test environments only**: never production.
-- **Test failure ≠ product bug**: every red test is triaged first; test and environment problems are never filed as bugs.
+| Folder | What it shows |
+|---|---|
+| [projects/saucedemo-login](projects/saucedemo-login/) | UI: 12 test cases, 5 Playwright tests, all green |
+| [projects/restful-booker-api](projects/restful-booker-api/) | API: 10 test cases, Postman collection, 16/16 assertions |
+| [projects/regression](projects/regression/) | A change → which tests to re-run, in 3 risk tiers |
+| [demos/reporter-demo](demos/reporter-demo/) | Two failures on purpose: one **real product bug**, one **broken test** — and how they are told apart |
 
-## Structure
+## Principles
 
-```
-.claude/
-  skills/qa-lead/            orchestrator
-  skills/test-plan/          risk-based test plan (QA manager style)
-  skills/test-case-generator risk-sized test cases → CSV
-  skills/bug-report/         failure triage + reproducible bug reports
-  agents/qa-manual.md        manual QA subagent
-  agents/qa-automation.md    Playwright subagent (the only one with a browser)
-  agents/qa-reporter.md      triage + bug drafts + QA summary
-  agents/qa-api.md           API tests: Postman collection + Newman
-  agents/qa-regression.md    change impact analysis → risk-tiered regression suite
-.github/workflows/tests.yml  CI: validator + Playwright + Newman
-scripts/validate.py          CSV + traceability validator
-playwright.config.ts         runs qa-output/*/tests/*.spec.ts, 1 retry, screenshot+trace on failure
-qa-output/<feature>/         plan.md, test-cases.csv, tests/, reports/
-```
+- **Don't trust AI output blindly** — a script validates every test case; agents re-run before calling something a bug.
+- **Human in the loop** — test cases need approval; severity is a suggestion; nothing goes to Jira without a yes.
+- **Test failure ≠ product bug** — every red test is triaged: product bug, test problem or environment.
+- **Least privilege, test sites only** — each agent gets only the tools it needs; never production.
 
-## Usage
-
-Open this folder in Claude Code (desktop app or `claude` in the terminal), then:
-
-```
-/qa-lead Test the login page of https://www.saucedemo.com
-```
-
-Run the automated tests yourself:
+## Run it
 
 ```bash
 npm install
-npx playwright test
-npx playwright show-report
-npx newman run qa-output/restful-booker-api/tests/restful-booker-api.postman_collection.json
+npx playwright test                       # UI tests (demos fail on purpose)
+npx newman run projects/restful-booker-api/3-tests/restful-booker-api.postman_collection.json
+python3 -I scripts/validate.py projects/saucedemo-login/2-test-cases.csv projects/saucedemo-login/1-test-plan.md
 ```
 
-Validate a CSV yourself:
+With the agents: open this folder in Claude Code and type `/qa-lead <what to test>`.
 
-```bash
-python3 -I scripts/validate.py qa-output/saucedemo-login/test-cases.csv qa-output/saucedemo-login/plan.md
-```
-
-## Roadmap
-
-| Phase | Content | Status |
-|---|---|---|
-| 1 | QA Lead + Manual QA agent + validator | ✅ |
-| 2 | Automation agent (Playwright) | ✅ |
-| 3 | Reporter agent (bug reports, infra vs product failure, Jira) | ✅ |
-| 4 | README diagram, portfolio link | ✅ |
-| 5 | CI, API agent (Postman/Newman), regression agent | ✅ |
-
-## Example
-
-- `qa-output/saucedemo-login/` — test plan, 12 test cases and Playwright tests for the login page of the public demo shop saucedemo.com.
-- `qa-output/restful-booker-api/` — API plan, 10 cases and a Newman-run Postman collection for the Restful Booker practice API.
-- `qa-output/regression/` — regression suites chosen from a change description.
-- `qa-output/reporter-demo/` — deliberate failures (one product bug, one broken test) to show how the reporter triages them.
+More: **[How it works in detail](docs/how-it-works.md)** — agents, tools, rules, folder layout, CI, roadmap.

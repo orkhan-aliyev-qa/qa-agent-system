@@ -27,12 +27,12 @@ CSV column order:
 - Steps numbered in one cell; one observable, specific expected result; one thing per case; no duplicates.
 - Priority High/Medium/Low (from risk); Type Positive/Negative/Boundary/UI/Security/Accessibility; Status "Not Run".
 - Linked Requirement = a `REQ-###` ID from the test plan's requirements table (several: `REQ-001;REQ-002`). Never invent IDs that are not in the plan.
-- In this repo, verify with `python3 -I scripts/validate.py <csv> <plan.md>` instead of a hand-written check.
+- In this repo, verify with `python3 -I scripts/validate.py <csv> <1-test-plan.md>` instead of a hand-written check.
 
 ## 4. Output (keep chat short)
 - ≤10 cases and no file asked: Markdown table in chat.
 - Otherwise write a file and show in chat only: counts (by type/priority), AC→TC traceability in one line per AC, file path.
-- CSV: UTF-8, comma, all cells quoted, header exactly as above → `~/Downloads/<Feature>_TestCases.csv` (or `qa-output/test-cases/` if it exists). Excel → xlsx skill. AI-graded course uploads: notes/reflection go inside the CSV as rows with the same column count.
+- CSV: UTF-8, comma, all cells quoted, header exactly as above → `~/Downloads/<Feature>_TestCases.csv` (or as `2-test-cases.csv` in the folder the QA Lead gives, e.g. `projects/<slug>/`). Excel → xlsx skill. AI-graded course uploads: notes/reflection go inside the CSV as rows with the same column count.
 - Verify without re-reading the whole file: one command that prints row count and flags rows with a wrong column count (e.g. Python `csv` module).
 - End with one next step: automate the High ones, or run them.
 

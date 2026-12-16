@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "restful-booker-api",
-    "description": "High priority cases from qa-output/restful-booker-api/test-cases.csv. Public demo API; demo credentials from the public docs.",
+    "description": "High priority cases from projects/restful-booker-api/2-test-cases.csv. Public demo API; demo credentials from the public docs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

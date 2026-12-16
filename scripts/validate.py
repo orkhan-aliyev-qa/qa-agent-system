@@ -1,6 +1,6 @@
 """Validate a test-case CSV (and its links to the test plan).
 
-Usage: python3 -I scripts/validate.py <test-cases.csv> [plan.md]
+Usage: python3 -I scripts/validate.py <2-test-cases.csv> [1-test-plan.md]
 Exit code 0 = OK, 1 = errors found.
 """
 import csv

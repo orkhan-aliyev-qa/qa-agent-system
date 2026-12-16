@@ -16,13 +16,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - name: Validate every test-cases.csv against its plan.md
+      - name: Validate every 2-test-cases.csv against its 1-test-plan.md
         run: |
           status=0
-          for csv in qa-output/*/test-cases.csv; do
+          for csv in projects/*/2-test-cases.csv demos/*/2-test-cases.csv; do
             dir=$(dirname "$csv")
             echo "== $dir"
-            python3 -I scripts/validate.py "$csv" "$dir/plan.md" || status=1
+            python3 -I scripts/validate.py "$csv" "$dir/1-test-plan.md" || status=1
           done
           exit $status
 
@@ -62,7 +62,7 @@ jobs:
       - name: Run every Postman collection the agents wrote
         run: |
           status=0
-          for c in qa-output/*/tests/*.postman_collection.json; do
+          for c in projects/*/3-tests/*.postman_collection.json; do
             echo "== $c"
             npx newman run "$c" || status=1
           done

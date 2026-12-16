@@ -83,4 +83,4 @@ Test case-lər, bug report-lar (Jira), test summary report.
 - Do NOT write test cases here. At the end offer one next step: "Bu plana əsasən test case-ləri yazım? (test-case-generator)".
 
 ## Saving
-Save as `test-plan-<ad>.md` in the current project folder (or `qa-output/test-plans/` if it exists), then give a 3–4 line summary in chat — not the whole plan again.
+Save as `test-plan-<ad>.md` in the current project folder (or as `1-test-plan.md` in the folder the QA Lead gives, e.g. `projects/<slug>/`), then give a 3–4 line summary in chat — not the whole plan again.
