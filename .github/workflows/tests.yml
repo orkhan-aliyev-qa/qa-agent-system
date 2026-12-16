@@ -38,7 +38,7 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Run Playwright tests (reporter-demo is skipped on CI: it fails on purpose)
+      - name: "Run Playwright tests (reporter-demo skipped on CI, it fails on purpose)"
         run: npx playwright test
       - name: Upload HTML report
         if: always()
