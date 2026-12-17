@@ -1,0 +1,41 @@
+"TC ID","Title","Module","Preconditions","Test Steps","Test Data","Expected Result","Priority","Type","Technique","Linked Requirement","Status"
+"TC-SEARCH-001","Verify home page shows product grid with pagination","Catalog","Home page https://practicesoftwaretesting.com is open as guest","1. Observe product grid
+2. Click page 2 in pagination","-","Each card shows name, image and price; page 2 shows a different set of products","Low","Positive","Equivalence Partitioning","REQ-001","Not Run"
+"TC-SEARCH-002","Verify search by partial product name returns only matching products","Search","Home page https://practicesoftwaretesting.com is open as guest","1. Type search term in search box
+2. Click Search","Search: plier (lowercase, partial)","Only products whose name contains 'plier' (case-insensitive) are shown, e.g. Pliers variants; no non-matching products","High","Positive","Equivalence Partitioning","REQ-002","Not Run"
+"TC-SEARCH-003","Verify search with no matches shows no-results message","Search","Home page https://practicesoftwaretesting.com is open as guest","1. Type search term
+2. Click Search","Search: zzqqxx123","Product grid is empty and a clear 'no products found' type message is shown (exact text: see A2)","High","Negative","Equivalence Partitioning","REQ-003","Not Run"
+"TC-SEARCH-004","Verify clearing search restores full product list","Search","Search 'plier' has been executed","1. Click the clear/reset (X) control of the search
+2. Observe grid","-","Search box is empty and the grid shows the same products as the unfiltered home page (page 1)","Medium","Positive","State Transition","REQ-004","Not Run"
+"TC-SEARCH-005","Verify search input treats script string as plain text","Search","Home page https://practicesoftwaretesting.com is open as guest","1. Type script string in search box
+2. Click Search","<script>alert(1)</script>","No alert/dialog executes; string is shown escaped or no-results message is displayed","Medium","Security","Error Guessing","REQ-002;REQ-003","Not Run"
+"TC-SORT-001","Verify Price Low-High sort orders products ascending by price","Sort","Home page https://practicesoftwaretesting.com is open as guest","1. Select 'Price (Low - High)' in Sort dropdown
+2. Read prices on page 1","-","Prices on page 1 are in non-decreasing order","Medium","Positive","Equivalence Partitioning","REQ-005","Not Run"
+"TC-SORT-002","Verify Name Z-A sort orders products descending by name","Sort","Home page https://practicesoftwaretesting.com is open as guest","1. Select 'Name (Z - A)' in Sort dropdown
+2. Read names on page 1","-","Product names on page 1 are in reverse alphabetical order","Low","Positive","Equivalence Partitioning","REQ-005","Not Run"
+"TC-FILTER-001","Verify price range slider shows only products within selected range","Filter","Home page https://practicesoftwaretesting.com is open as guest","1. Move Price Range max handle to the upper limit (200)
+2. Move min handle to 100
+3. Read prices of shown products","Range: 100..200","Only products with price between 100 and 200 (inclusive, see A4) are shown; a product priced at exactly a boundary value is included if present","High","Boundary","Boundary Value Analysis","REQ-006","Not Run"
+"TC-FILTER-002","Verify category filter combined with search narrows results (AND)","Filter","Home page https://practicesoftwaretesting.com is open as guest","1. Tick Category 'Hand Tools'
+2. Type search term and click Search","Category: Hand Tools; Search: hammer","Only products that are Hand Tools AND have 'hammer' in name are shown; Power Tools products are not shown","High","Positive","Decision Table","REQ-007;REQ-002","Not Run"
+"TC-FILTER-003","Verify brand filter shows only products of selected brand","Filter","Home page https://practicesoftwaretesting.com is open as guest","1. Tick one Brand checkbox
+2. Open 2 shown products and check brand","Brand: first brand in list (note name)","Every shown product belongs to the selected brand; unticking restores the list","Medium","Positive","Equivalence Partitioning","REQ-007","Not Run"
+"TC-CART-001","Verify adding product with quantity 2 shows toast and updates cart counter","Cart","Product detail page of an in-stock product (/product/<id>) is open; cart is empty","1. Check name, price, description, quantity and Add to cart are visible
+2. Click + once (quantity 2)
+3. Click Add to cart","Quantity: 2","Toast confirms product added; navbar cart icon shows 2","High","Positive","Equivalence Partitioning","REQ-008;REQ-009","Not Run"
+"TC-CART-002","Verify Add to cart is disabled for out-of-stock product","Cart","Detail page of an out-of-stock product is open (see A10)","1. Observe Add to cart button and quantity controls
+2. Try clicking Add to cart","Out-of-stock product ID from test data","Add to cart is disabled; no toast; cart counter unchanged","High","Negative","Equivalence Partitioning","REQ-010","Not Run"
+"TC-CART-003","Verify quantity input rejects 0, negative and text values","Cart","Detail page of an in-stock product is open","1. Click - when quantity is 1
+2. Type 0 then -1 then 'abc' into quantity
+3. Click Add to cart after each","Quantity: 0, -1, abc","Quantity stays at minimum 1 (or error shown); no item with quantity <=0 is added to cart","High","Boundary","Boundary Value Analysis","REQ-015","Not Run"
+"TC-CART-004","Verify cart shows correct line totals and cart total","Cart","Cart contains product A x2 and product B x1 (two different products)","1. Open cart (/checkout)
+2. Compare each line total with price x quantity
+3. Compare cart total with sum of line totals","-","Each line total = unit price x quantity; cart total = sum of line totals (2 decimals)","High","Positive","Equivalence Partitioning","REQ-011","Not Run"
+"TC-CART-005","Verify changing quantity in cart recalculates totals and counter","Cart","Cart contains one product with quantity 1","1. Change quantity in cart to 3
+2. Observe line total, cart total and navbar counter","Quantity: 3","Line total and cart total = price x 3; navbar counter shows 3","High","Positive","State Transition","REQ-012","Not Run"
+"TC-CART-006","Verify removing last item empties the cart","Cart","Cart contains exactly one product","1. Click remove (X) on the item
+2. Observe cart page and navbar","-","Item disappears; empty-cart message is shown; navbar counter disappears or shows 0","Medium","Positive","State Transition","REQ-013","Not Run"
+"TC-CART-007","Verify guest can proceed from cart to next checkout step","Cart","Guest user (not logged in); cart contains one product","1. Open cart
+2. Click Proceed to checkout","-","Next checkout step opens (e.g. sign-in/guest step) and cart content is preserved; payment is not completed","High","Positive","Equivalence Partitioning","REQ-014","Not Run"
+"TC-COMPARE-001","Verify Compare button adds product to comparison","Compare","Home page https://practicesoftwaretesting.com is open as guest","1. Click Compare on one product card
+2. Open comparison view if offered","-","Product appears in compare list/panel (behavior per A12)","Low","Positive","Equivalence Partitioning","REQ-016","Not Run"
