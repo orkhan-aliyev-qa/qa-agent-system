@@ -1,0 +1,110 @@
+"TC ID","Title","Module","Preconditions","Test Steps","Test Data","Expected Result","Priority","Type","Technique","Linked Requirement","Status"
+"TC-SRCH-001","Verify search by Enter opens results page with correct URL","Search","https://kontakt.az home page is open","1. Click the header search box with placeholder 'Axtarış...'
+2. Type the term
+3. Press Enter","iphone","URL becomes https://kontakt.az/search?q=iphone and the results page loads with product cards","High","Positive","Equivalence Partitioning","REQ-001","Not Run"
+"TC-SRCH-002","Verify results page shows heading, subtitle and product count","Search","Results page for 'iphone' is open","1. Read the heading
+2. Read the subtitle
+3. Read the count line","iphone","Heading is '""iphone"" sözü üzrə axtarış', subtitle is '''iphone'' üçün axtarış nəticəsi' and count line has the form 'N məhsul tapıldı' with N > 0","High","UI","Equivalence Partitioning","REQ-002","Not Run"
+"TC-SRCH-003","Verify most relevant products are ranked first for a model query","Search","Home page is open","1. Search 'iphone'
+2. Review the first 16 cards
+3. Open the last numbered page and review the cards","iphone","First page contains iPhone devices; later pages may contain related accessories but no unrelated products (e.g. refrigerators); record what share of 1179 results are accessories (ambiguity A1)","High","Positive","Error Guessing","REQ-003","Not Run"
+"TC-SRCH-004","Verify search is case-insensitive","Search","Home page is open","1. Search 'iphone' and note the count
+2. Search 'IPHONE' and note the count
+3. Search 'iPhOnE' and note the count","iphone / IPHONE / iPhOnE","All three searches return the same 'N məhsul tapıldı' count and the same first 16 products","High","Positive","Equivalence Partitioning","REQ-004","Not Run"
+"TC-SRCH-005","Verify leading and trailing spaces are ignored","Search","Home page is open","1. Search 'iphone' and note the count
+2. Search '   iphone   ' and note the count and URL","'   iphone   '","Count and first products are identical to the 'iphone' search; heading shows the trimmed term","Medium","Boundary","Boundary Value Analysis","REQ-004","Not Run"
+"TC-SRCH-006","Verify Azerbaijani letters in query return results","Search","Home page is open","1. Search 'soyuducu'
+2. Note count and first products
+3. Search 'Şəkər' style query with ə/ş/ç/ğ/ı/ö/ü e.g. 'qızdırıcı'","soyuducu; qızdırıcı","Both queries return relevant products (refrigerators, heaters); Azerbaijani characters display correctly in heading and URL-decoded term","High","Positive","Equivalence Partitioning","REQ-005","Not Run"
+"TC-SRCH-007","Verify transliteration variant returns equivalent results","Search","Home page is open","1. Search 'soyuducu' and note count
+2. Search 'soyuduçu' and note count
+3. Search 'qizdirici' (no AZ letters) and compare with 'qızdırıcı'","soyuducu vs soyuduçu; qizdirici vs qızdırıcı","Variant spellings return relevant products; difference in counts is recorded as an observation for PO (ambiguity A6)","Medium","Positive","Equivalence Partitioning","REQ-005","Not Run"
+"TC-SRCH-008","Verify Russian Cyrillic and English queries return relevant products","Search","Home page is open","1. Search 'холодильник'
+2. Search 'refrigerator'
+3. Compare results with 'soyuducu'","холодильник; refrigerator","Each query either returns refrigerators or a clear no-results state without errors; outcome is recorded for PO (ambiguity A6)","Medium","Positive","Equivalence Partitioning","REQ-005","Not Run"
+"TC-SRCH-009","Verify typo in brand name still finds products or shows suggestion","Search","Home page is open","1. Search 'samsnug'
+2. Observe results or suggestion","samsnug","Samsung products are shown or a 'did you mean' style suggestion appears; no error page","Medium","Negative","Error Guessing","REQ-006","Not Run"
+"TC-SRCH-010","Verify no-results query shows a clear empty state","Search","Home page is open","1. Search a nonsense term
+2. Observe the page","qwxzzq123","Page shows a clear no-results message (or '0 məhsul tapıldı'), no product cards, no 404/500 page; header search remains usable","High","Negative","Equivalence Partitioning","REQ-006","Not Run"
+"TC-SRCH-011","Verify empty query does not lead to an error page","Search","Home page is open","1. Click the search box without typing
+2. Press Enter
+3. Type only spaces and press Enter","'' and '   '","No navigation or a neutral page is shown; no 404/500 error and no broken heading like '"""" sözü üzrə axtarış'","Medium","Negative","Boundary Value Analysis","REQ-007","Not Run"
+"TC-SRCH-012","Verify special characters in query are handled safely","Search","Home page is open","1. Search each value one by one
+2. Observe heading, URL and page state","& ; % ; ' ; # ; +","Page does not crash; characters are URL-encoded in q parameter and shown literally in heading; no raw error text. (Injection payloads are out of scope – needs staging)","Medium","Negative","Error Guessing","REQ-008","Not Run"
+"TC-SRCH-013","Verify very long query does not break the results page","Search","Home page is open","1. Paste a 300-character string into the search box
+2. Press Enter
+3. Observe heading layout and URL","300 x 'a'","Page loads without error; heading text wraps or is truncated without overlapping layout; input is accepted or limited to a max length (ambiguity A7)","Low","Boundary","Boundary Value Analysis","REQ-008","Not Run"
+"TC-SRCH-014","Verify autocomplete suggestions appear and can be selected","Search","Home page is open","1. Type 'iph' slowly in the search box
+2. Observe dropdown
+3. Click the first suggestion","iph","If autocomplete exists: relevant suggestions appear and clicking one opens the matching results or product page. If none exists: mark Skipped and note for PO (ambiguity A8)","Medium","Positive","Error Guessing","REQ-018","Not Run"
+"TC-SRCH-015","Verify direct URL with q parameter opens results","Search","Browser is open","1. Enter https://kontakt.az/search?q=samsung in the address bar
+2. Press Enter","samsung","Results page for 'samsung' opens with matching heading and count, identical to searching via the header","Medium","Positive","Equivalence Partitioning","REQ-001;REQ-002","Not Run"
+"TC-CARD-001","Verify product card shows all expected elements","Product Card","Results page for 'iphone' is open","1. Pick a discounted card
+2. Check each element","iphone","Card shows discount badge (%), labels (e.g. 'yalnız onlayn', 'çatdırılma 0 ₼', '2 saat/0₼') where applicable, name, rating or 'Rəy yaz', old price, discount amount (e.g. -310₼), new price in ₼ and instalment line 'ayda X ₼-dan'","High","UI","Checklist","REQ-009","Not Run"
+"TC-CARD-002","Verify old price minus discount equals new price","Product Card","Results page for 'iphone' is open","1. Pick 3 discounted cards
+2. For each compute old price - discount amount
+3. Compare with new price","3 discounted cards","For every card old price - discount amount = new price (to the manat/qəpik)","High","Positive","Equivalence Partitioning","REQ-010","Not Run"
+"TC-CARD-003","Verify discount badge percentage matches discount amount","Product Card","Results page for 'iphone' is open","1. Pick 3 discounted cards
+2. Compute discount amount / old price x 100
+3. Compare with badge %","3 discounted cards","Computed percentage matches the badge value within rounding of 1% (ambiguity A12)","High","Positive","Equivalence Partitioning","REQ-010","Not Run"
+"TC-CARD-004","Verify card without reviews shows 'Rəy yaz' instead of rating","Product Card","Results page with a product that has no reviews","1. Find a card without rating stars
+2. Check the rating area","Any product without reviews","'Rəy yaz' is shown; no '0.0' or empty stars; cards with reviews show a numeric rating e.g. 5.0","Low","UI","Equivalence Partitioning","REQ-009","Not Run"
+"TC-CARD-005","Verify clicking a card opens the product page with the same name and price","Product Card","Results page for 'iphone' is open","1. Note name and new price of the first card
+2. Click the card name
+3. Compare on the product page (do not add to cart)","First card","Product page opens with the same name and the same new price as on the card","Medium","Positive","Equivalence Partitioning","REQ-020","Not Run"
+"TC-SORT-001","Verify sorting by price ascending orders results correctly","Sort","Results page for 'iphone' is open","1. Open 'Sıralama'
+2. Select price low-to-high option
+3. Check new prices of first 16 cards and of the next load","iphone","New prices are in non-decreasing order across the first 16 and the next loaded cards; count stays the same","High","Positive","Equivalence Partitioning","REQ-011","Not Run"
+"TC-SORT-002","Verify sorting by price descending orders results correctly","Sort","Results page for 'iphone' is open","1. Open 'Sıralama'
+2. Select price high-to-low option
+3. Check new prices of first 16 cards","iphone","New prices are in non-increasing order; count stays the same","Medium","Positive","Equivalence Partitioning","REQ-011","Not Run"
+"TC-SORT-003","Verify all sort options are listed and default is indicated","Sort","Results page for 'iphone' is open","1. Open 'Sıralama'
+2. List all options and the selected default
+3. Apply each remaining option once","iphone","Each option applies without error and changes order as its label states; default option is recorded for PO (ambiguity A3)","Low","UI","Checklist","REQ-011","Not Run"
+"TC-FLT-001","Verify brand filter narrows results and updates count","Filter","Results page for 'samsung' or a category with several brands is open","1. Open 'Filtrlər'
+2. Select one brand
+3. Note count and check 16 cards","Brand = Samsung (on query 'smartfon')","Only selected-brand products are shown; 'N məhsul tapıldı' decreases to the filtered count","High","Positive","Equivalence Partitioning","REQ-012","Not Run"
+"TC-FLT-002","Verify category filter narrows results to the chosen category","Filter","Results page for 'iphone' is open","1. Open 'Filtrlər'
+2. Select the phones/smartphones category
+3. Check cards","iphone","Only phone devices remain (no cases/accessories); count updates","High","Positive","Equivalence Partitioning","REQ-012;REQ-003","Not Run"
+"TC-FLT-003","Verify attribute filter (memory or colour) filters correctly","Filter","Results page for 'iphone' is open","1. Open 'Filtrlər'
+2. Select one memory option (e.g. 256 GB)
+3. Open 2 product names/pages to confirm","256 GB","All shown products have the selected attribute; count updates. If no attribute filter exists, record it (ambiguity A2)","Medium","Positive","Equivalence Partitioning","REQ-012","Not Run"
+"TC-FLT-004","Verify combined filters apply with AND logic across groups","Filter","Results page for 'smartfon' is open","1. Select brand Apple
+2. Select price range
+3. Select memory 128 GB
+4. Check cards and count","Apple + 1000-3000 ₼ + 128 GB","Every card satisfies all selected filters; count is less than or equal to each single-filter count","High","Positive","Decision Table","REQ-013","Not Run"
+"TC-FLT-005","Verify multiple values in one filter group apply with OR logic","Filter","Results page for 'smartfon' is open","1. Select brand Samsung
+2. Also select brand Xiaomi
+3. Check cards and count","Samsung + Xiaomi","Products of both brands are shown; count is approx. the sum of single-brand counts","Medium","Positive","Decision Table","REQ-013","Not Run"
+"TC-FLT-006","Verify clearing filters restores the original results","Filter","Results page for 'iphone' with 2 filters applied","1. Remove one filter and check count
+2. Use clear-all (if present) and check count","iphone","After removing one filter count increases accordingly; after clearing all, count equals the unfiltered count (e.g. 1179)","High","Positive","State Transition","REQ-013","Not Run"
+"TC-FLT-007","Verify price range filter includes boundary values","Filter","Results page for 'iphone' is open; note a product with exact price P","1. Set min = P and max = P
+2. Set min = P+1
+3. Set max = P-1","P = new price of a visible product","With min=max=P the product is shown (inclusive); with min=P+1 or max=P-1 it is excluded (ambiguity A11)","High","Boundary","Boundary Value Analysis","REQ-014","Not Run"
+"TC-FLT-008","Verify invalid price range (min greater than max, negative, letters) is handled","Filter","Results page for 'iphone' is open","1. Set min 3000, max 1000
+2. Set min -100
+3. Type letters into price field","3000/1000; -100; abc","Invalid input is blocked, auto-corrected or shows a message; no error page and no misleading result count","Medium","Negative","Boundary Value Analysis","REQ-014","Not Run"
+"TC-FLT-009","Verify filter that yields zero products shows an empty state","Filter","Results page for 'iphone' is open","1. Combine filters that cannot match (e.g. brand Apple + very low price range 1-10 ₼)","Apple + 1-10 ₼","'0 məhsul tapıldı' or a clear empty message is shown, filters remain visible and can be cleared","Medium","Negative","Error Guessing","REQ-012;REQ-013","Not Run"
+"TC-PAG-001","Verify first load shows 16 products and 'Daha çox göstər' adds next 16 without duplicates","Pagination","Results page for 'iphone' is open","1. Count cards
+2. Click 'Daha çox göstər'
+3. Count cards and compare names with the first 16","iphone","First load shows 16 cards; after click 32 cards, no product repeated","High","Positive","Equivalence Partitioning","REQ-015","Not Run"
+"TC-PAG-002","Verify numbered pagination opens the correct page and last page","Pagination","Results page for 'iphone' is open","1. Click page 2 and compare with first 16
+2. Click the last page number (e.g. 74)
+3. Count cards on last page","iphone","Page 2 shows different products; last page shows 1-16 cards and count is consistent with total (e.g. 1179 = 73 x 16 + 11); no next page beyond last","Medium","Boundary","Boundary Value Analysis","REQ-015","Not Run"
+"TC-PAG-003","Verify filter and sort persist across 'Daha çox göstər' and page change","Pagination","Results page for 'iphone' is open","1. Apply a brand/category filter and price ascending sort
+2. Click 'Daha çox göstər'
+3. Click page 3","iphone + filter + price ascending","Filter chips/selections and sort stay active; loaded products still match filter and continue ascending order","High","Positive","State Transition","REQ-016","Not Run"
+"TC-PAG-004","Verify Back button restores previous filter, sort and scroll position","Pagination","Results page with filter and sort applied, page 2 open","1. Click a product card
+2. Press browser Back","iphone + filter + sort","Results page returns with the same filters, sort and page; ideally scroll near the clicked card","High","Positive","State Transition","REQ-016","Not Run"
+"TC-PAG-005","Verify shared URL and page reload keep filters and sort","Pagination","Results page with filter and sort applied","1. Copy the URL
+2. Reload the page
+3. Open the URL in a new incognito window","iphone + filter + sort","Both reload and incognito show the same filters, sort and count. If state is not in the URL, record it (ambiguity A9)","Medium","Positive","State Transition","REQ-016","Not Run"
+"TC-NAV-001","Verify wrong search URL shows the 404 page","Navigation","Browser is open","1. Open https://kontakt.az/catalogsearch/result/?q=iphone","/catalogsearch/result/?q=iphone","404 page 'Ups, səhifə mövcud deyil' is shown with working header search and navigation back to home","Low","Negative","Error Guessing","REQ-017","Not Run"
+"TC-MOB-001","Verify search, filters, sort and cards are usable on mobile viewport","Mobile","Chrome DevTools 390x844 or a real phone","1. Search 'iphone'
+2. Open 'Filtrlər' and apply one filter
+3. Open 'Sıralama' and apply one option
+4. Tap 'Daha çox göstər'","iphone","Search box is reachable; filter panel opens as overlay/drawer and can be closed; sort works; cards are readable without horizontal scroll; load more works","Medium","UI","Checklist","REQ-019","Not Run"
+"TC-A11Y-001","Verify search and filters can be operated with keyboard only","Accessibility","Home page is open, mouse not used","1. Tab to the search box and type 'iphone', press Enter
+2. Tab to 'Filtrlər' and select a filter with Enter/Space
+3. Tab to 'Daha çox göstər' and activate it","iphone","All controls are reachable with Tab, have visible focus and activate with Enter/Space","Low","Accessibility","Checklist","REQ-021","Not Run"
